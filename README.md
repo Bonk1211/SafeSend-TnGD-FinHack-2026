@@ -2,9 +2,7 @@
 
 **Real-time scam prevention for wallet transfers and fraud operations.**
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/your-org/your-repo/actions)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-informational)](https://github.com/your-org/your-repo/releases)
+**Project status:** TNG Digital FinHack 2026 prototype — not a production fraud-control system.
 
 SafeSend is a real-time fraud intelligence and early containment system built for Touch 'n Go's e-wallet ecosystem. It closes the gap between fraud detection and actual damage by acting while funds are still inside the platform, not after they have already moved through mule accounts.
 
@@ -218,3 +216,4 @@ For larger changes, open an issue first so the scope and approach can be aligned
 - `docs/PersonD_Demo_Runbook.md`
 - `docs/ERD.md`
 - `docs/DESIGN.md`
+
