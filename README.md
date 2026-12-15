@@ -58,6 +58,29 @@ SafeSend follows a real-time, event-driven architecture built around screening, 
 - Event-driven response: warnings, alerts, suspensions, and containment actions are triggered from transaction events
 - Continuous improvement: analyst actions and labeled cases feed retraining and improve future model performance
 
+### Multi-agent alert verification
+
+Transaction screening first combines rules and an ML score to choose a sender-facing action. The separate verification workflow reviews queued alerts asynchronously through an SQS-triggered Lambda.
+
+```text
+Screening alert → SQS → Verification worker → Rules or specialist findings
+                                            → Aggregate decision → PostgreSQL → Analyst dashboard
+```
+
+The [verification module](backend/shared/verification.py) loads alert context once and uses a rules-only path when its classifier can resolve the case. Otherwise, it runs five specialist assessments over the same context:
+
+| Specialist | Assessment |
+| --- | --- |
+| Transaction Analyst | Transaction profile and risk signals |
+| Behaviour Analyst | Device and account signals associated with account takeover |
+| Network Analyst | Receiver activity and possible mule-account links |
+| Compliance Officer | Recommended action from a policy perspective |
+| Victim Profiler | Sender signals that may indicate scam coercion |
+
+Each specialist returns a verdict, confidence, evidence, and a short explanation. The worker combines the findings and records the decision in PostgreSQL. The dashboard can display the run, specialist findings, and streamed explanation text. Specialists assess the case independently and the worker coordinates the result.
+
+The [SAM template](backend/template.yaml) defaults to deterministic mock findings for demos. To enable Bedrock for cases that reach the specialist path, deploy with `sam deploy --guided --parameter-overrides VerifyMock=0` and configure Bedrock access. Live mode limits concurrent model streams per run and can fall back to deterministic findings when a model stream fails.
+
 ## Repository Layout
 
 ```text
